@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+# Generated data and artefacts
+dataset/*.csv
+models/*.joblib
+models/*.png
+models/*.txt
+drawings/*.png
+screenshots/*.png
+shortcuts.json
