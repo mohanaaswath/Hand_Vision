@@ -51,6 +51,22 @@ python main.py --predict    # stand-alone real-time prediction window
 ```
 Add `--camera 1` to use a different webcam.
 
+## Building a Windows app
+
+On a Windows build machine, install the project requirements and PyInstaller:
+
+```powershell
+python -m pip install -r requirements.txt pyinstaller
+python -m PyInstaller --noconfirm HandVisionAI.spec
+```
+
+Distribute the complete `dist\HandVisionAI` folder (not just the `.exe`). Run
+`dist\HandVisionAI\HandVisionAI.exe` from a user-writable folder. The app
+creates `dataset`, `models`, `drawings`, and `screenshots` beside the executable;
+copy a trained `models\gesture_rf.joblib` there if you want to ship a model.
+The target computer needs webcam permission. Build on Windows for Windows, and
+test the output on a clean Windows machine before distributing it.
+
 ## Workflow: collect data -> train -> use
 
 Without a model the app falls back to **rule-based** recognition so it works immediately. For the custom ML pipeline:

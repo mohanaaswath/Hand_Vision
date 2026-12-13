@@ -1,9 +1,13 @@
 """Central configuration for HandVision AI."""
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+# In a PyInstaller build, keep generated data beside the executable so the
+# app can read and write it without relying on PyInstaller's temporary folder.
+ROOT_DIR = (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False)
+            else Path(__file__).resolve().parents[2])
 DATASET_DIR = ROOT_DIR / "dataset"
 MODELS_DIR = ROOT_DIR / "models"
 DRAWINGS_DIR = ROOT_DIR / "drawings"
